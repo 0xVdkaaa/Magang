@@ -10,7 +10,7 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git unzip curl ca-certificates \
-        libzip-dev libicu-dev libpng-dev libonig-dev libxml2-dev \
+        libzip-dev libicu-dev libpng-dev libonig-dev libxml2-dev libsqlite3-dev \
     && docker-php-ext-install -j$(nproc) \
         pdo_sqlite sqlite3 gd zip intl bcmath mbstring exif pcntl \
     && a2enmod rewrite \
