@@ -1,9 +1,11 @@
-# Magang — Sistem Manajemen Aset (Laravel 11 + Filament 3)
+# Magang — Sistem Manajemen Aset (Laravel 12 + Filament 3)
 # Deploy: Render Web Service (Docker, Free) + SQLite.
 # Database SQLite di /var/www/html/database/database.sqlite (ephemeral di
 # Render Free — data ke-reset kalau service restart/redeploy, sama seperti eLMS).
 # Seed jalan di entrypoint (runtime, bukan build) supaya env Render tersedia.
-FROM php:8.2-apache
+# PHP 8.3: dibutuhkan karena league/csv 9.31+ dan openspout 4.33+ (dep
+# maatwebsite/excel) mensyaratkan PHP ^8.3 sejak upgrade Laravel 12.
+FROM php:8.3-apache
 
 # Apache: DocumentRoot -> public, mod_rewrite untuk Laravel.
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public

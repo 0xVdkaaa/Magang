@@ -5,28 +5,27 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "andreiio/blade-remix-icon": "^3.2",
-        "barryvdh/laravel-dompdf": "^2.2",
+        "barryvdh/laravel-dompdf": "^3.0",
         "codeat3/blade-iconpark": "^1.6",
         "fakerphp/faker": "^1.23",
         "filament/filament": "^3.2",
         "filament/forms": "^3.2",
-        "laravel/framework": "^11.0",
+        "laravel/framework": "^12.0",
         "livewire/livewire": "^3.6.4",
-        "psr/simple-cache": "^2.0",
+        "psr/simple-cache": "^2.0|^3.0",
         "pxlrbt/filament-excel": "^2.3",
-        "yemenopensource/filament-excel": "^0.1.0",
-        "z3d0x/filament-logger": "^0.7.1"
+        "z3d0x/filament-logger": "^0.8"
     },
     "require-dev": {
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.26",
-        "laravel/tinker": "^2.9",
+        "laravel/tinker": "^3.0",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.0",
-        "pestphp/pest": "^2.34",
-        "pestphp/pest-plugin-laravel": "^2.4",
+        "pestphp/pest": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0",
         "spatie/laravel-ignition": "^2.4"
     },
     "autoload": {
