@@ -118,7 +118,7 @@ class MaintenanceResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('price')
                     ->label(__('maintenance.column.price'))
-                    ->money('IDR')
+                    ->formatStateUsing(fn ($state) => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
                     ->searchable()
                     ->sortable()
                     ->visibleFrom('md'),
@@ -129,7 +129,7 @@ class MaintenanceResource extends Resource
                     ->visibleFrom('md'),
                 Tables\Columns\TextColumn::make('total')
                     ->label(__('maintenance.column.total'))
-                    ->money('IDR')
+                    ->formatStateUsing(fn ($state) => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('user.name')

@@ -60,7 +60,9 @@ class AssetResource extends Resource
                     ->visibleFrom('md'),
                 Tables\Columns\TextColumn::make('price')
                     ->label(__('asset.column.price'))
-                    ->money('IDR')
+                    // money('IDR') renders "IDR1,234.00"; match the
+                    // dashboard stats style instead ("Rp. 1.234").
+                    ->formatStateUsing(fn ($state) => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('brand.name')

@@ -118,7 +118,7 @@ class PurchaseResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('price')
                     ->label(__('purchase.column.price'))
-                    ->money('IDR')
+                    ->formatStateUsing(fn ($state) => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
                     ->searchable()
                     ->sortable()
                     ->visibleFrom('md'),
@@ -129,7 +129,7 @@ class PurchaseResource extends Resource
                     ->visibleFrom('md'),
                 Tables\Columns\TextColumn::make('total')
                     ->label(__('purchase.column.total'))
-                    ->money('IDR')
+                    ->formatStateUsing(fn ($state) => 'Rp. ' . number_format((float) $state, 0, ',', '.'))
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('user.name')
