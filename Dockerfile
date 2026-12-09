@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         git unzip curl ca-certificates \
         libzip-dev libicu-dev libpng-dev libonig-dev libxml2-dev libsqlite3-dev \
     && docker-php-ext-install -j$(nproc) \
-        pdo_sqlite sqlite3 gd zip intl bcmath mbstring exif pcntl \
+        pdo_sqlite gd zip intl bcmath mbstring exif pcntl \
     && a2enmod rewrite \
     && sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
