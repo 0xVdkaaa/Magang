@@ -27,10 +27,43 @@ use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Actions\ExportAction;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use PDF;
 
 class MaintenanceResource extends Resource
 {
+
+    /**
+     * Hanya Admin yang boleh mengelola resource ini. Sebelumnya tidak
+     * ada otorisasi sama sekali: Filament mengizinkan semua aksi
+     * ketika tidak ada policy, sehingga user biasa bisa membuat /
+     * mengubah / menghapus data lewat URL langsung.
+     */
+    public static function canViewAny(): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function canCreate(): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
     protected static ?string $model = Maintenance::class;
 
     protected static ?string $navigationIcon = 'iconpark-tool';

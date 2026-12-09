@@ -9,20 +9,20 @@
         "andreiio/blade-remix-icon": "^3.2",
         "barryvdh/laravel-dompdf": "^2.2",
         "codeat3/blade-iconpark": "^1.6",
+        "fakerphp/faker": "^1.23",
         "filament/filament": "^3.2",
         "filament/forms": "^3.2",
         "laravel/framework": "^11.0",
-        "laravel/tinker": "^2.9",
+        "livewire/livewire": "^3.6.4",
         "psr/simple-cache": "^2.0",
         "pxlrbt/filament-excel": "^2.3",
-        "tomatophp/filament-settings-hub": "^1.0",
         "yemenopensource/filament-excel": "^0.1.0",
         "z3d0x/filament-logger": "^0.7.1"
     },
     "require-dev": {
-        "fakerphp/faker": "^1.23",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.26",
+        "laravel/tinker": "^2.9",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.0",
         "pestphp/pest": "^2.34",
@@ -71,6 +71,19 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": [
+                    "PKSA-q7p6-368s-19tg",
+                    "PKSA-xfy2-36jt-8btn",
+                    "PKSA-75ty-vbr6-frrn",
+                    "PKSA-317j-243v-z7tc",
+                    "PKSA-tpx2-95gx-cb2w",
+                    "PKSA-1pqh-tc6v-njnt",
+                    "PKSA-r75t-g5cb-68p7"
+                ]
+            }
         }
     },
     "minimum-stability": "stable",

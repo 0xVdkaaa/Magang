@@ -43,16 +43,16 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
-     * Filament 3.2+: user yang TIDAK implement FilamentUser akan
-     * di-403 begitu APP_ENV bukan 'local' — makanya login berhasil
-     * tapi /admin 403 di Render (production). Semua user yang sudah
-     * login boleh masuk panel, seperti perilaku aslinya saat lokal.
-     * Kalau nanti mau dibatasi Admin saja, ganti return di bawah
-     * jadi: return $this->isAdmin();
+     * Hanya Admin yang boleh masuk panel Filament. Sebelumnya ini
+     * return true untuk semua user yang login, sehingga user biasa
+     * pun bisa membuka /admin dan (karena tidak ada policy) membuat /
+     * mengubah / menghapus data apa pun, termasuk mereset password
+     * admin lewat UserResource. Perilaku lama ini adalah celah
+     * keamanan (RCE lewat Settings Hub + takeover akun admin).
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        return true;
+        return $this->isAdmin();
     }
 
     public function isUser()

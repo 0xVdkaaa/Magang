@@ -17,7 +17,9 @@ php artisan migrate --force
 
 # Seed hanya kalau tabel users masih kosong — biar restart/redeploy
 # tidak bikin duplikat (seeder pakai User::create biasa).
-USER_COUNT=$(php artisan tinker --execute='echo App\Models\User::count();' 2>/dev/null | tr -dc '0-9')
+# Hitung lewat PDO langsung (tanpa `artisan tinker`, karena tinker
+# ada di require-dev dan tidak ter-install di production --no-dev).
+USER_COUNT=$(php -r 'try { $db = new PDO("sqlite:database/database.sqlite"); echo $db->query("SELECT COUNT(*) FROM users")->fetchColumn(); } catch (Throwable $e) { echo 0; }' 2>/dev/null | tr -dc '0-9')
 if [ "$USER_COUNT" = "0" ] || [ -z "$USER_COUNT" ]; then
     echo "Seeding database (users kosong)..."
     php artisan db:seed --force

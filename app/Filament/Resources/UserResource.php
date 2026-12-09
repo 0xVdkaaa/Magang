@@ -9,6 +9,7 @@ use App\UserRole;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
+use Illuminate\Database\Eloquent\Model;
 use Filament\Tables;
 use Filament\Tables\Table;
 use pxlrbt\FilamentExcel\Actions\Tables\ExportBulkAction;
@@ -30,9 +31,35 @@ class UserResource extends Resource
     }
 
 
+    /**
+     * Hanya Admin yang boleh mengelola resource ini. Sebelumnya tidak
+     * ada otorisasi sama sekali: Filament mengizinkan semua aksi
+     * ketika tidak ada policy, sehingga user biasa bisa membuat /
+     * mengubah / menghapus data lewat URL langsung.
+     */
     public static function canViewAny(): bool
     {
-        return auth()->user()->isAdmin();
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function canCreate(): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
+    }
+
+    public static function canView(Model $record): bool
+    {
+        return auth()->user()?->isAdmin() ?? false;
     }
 
     public static function form(Form $form): Form

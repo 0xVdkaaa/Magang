@@ -30,10 +30,12 @@ WORKDIR /var/www/html
 
 COPY . /var/www/html
 
-# Install SEMUA dependensi (termasuk dev): seeder butuh Faker
-# (fakerphp/faker ada di require-dev), dan seed jalan di runtime.
-# Untuk aplikasi demo ini tidak masalah; APP_DEBUG tetap false di Render.
-RUN composer install --optimize-autoloader --no-interaction --no-progress \
+# Install hanya dependensi production (--no-dev): fakerphp/faker sudah
+# dipindah ke "require" karena seeder memakainya di runtime, dan
+# laravel/tinker dipindah ke "require-dev". Entrypoint tidak lagi
+# memakai `artisan tinker` (lihat docker-entrypoint.sh) supaya tetap
+# jalan tanpa dev dependencies. APP_DEBUG tetap false di Render.
+RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress \
     && yarn install --frozen-lockfile --non-interactive \
     && yarn build \
     && chown -R www-data:www-data storage bootstrap/cache \
