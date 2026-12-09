@@ -25,4 +25,9 @@ else
     echo "Skip seed: users sudah ada ($USER_COUNT)."
 fi
 
-exec apache2-foreground
+# Jalankan dengan PHP built-in server (SATU proses), bukan Apache.
+# Apache prefork spawn banyak worker yang masing-masing memuat PHP+Laravel
+# sehingga total RAM melewati batas 512 MB di Render Free dan service
+# di-kill ("Ran out of memory") 2 detik setelah start. Satu proses
+# artisan serve cukup untuk aplikasi demo ini dan jauh di bawah 512 MB.
+exec php artisan serve --host=0.0.0.0 --port="${PORT:-8000}"
