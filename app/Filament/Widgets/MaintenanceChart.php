@@ -10,6 +10,8 @@ class MaintenanceChart extends ChartWidget
 {
     protected static ?string $heading = 'Maintenance Cost Chart';
 
+    protected static ?string $maxHeight = '300px';
+
     public function getHeading(): string|Htmlable|null
     {
         return __('dashboard.widgets.charts.maintenance_cost.label');
@@ -21,11 +23,15 @@ class MaintenanceChart extends ChartWidget
             'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December',
         ]);
 
+        // Group by month in PHP: the previous MONTH(created_at) raw query
+        // is MySQL-only and throws "no such function: MONTH" on SQLite
+        // (the production DB), which made this widget fail with a 500
+        // and left its dashboard card blank.
         $data = Maintenance::query()
-            ->selectRaw('SUM(total) as total, MONTH(created_at) as month')
             ->whereYear('created_at', now()->year)
-            ->groupBy('month')
-            ->pluck('total', 'month');
+            ->get(['total', 'created_at'])
+            ->groupBy(fn ($maintenance) => (int) $maintenance->created_at->format('m'))
+            ->map(fn ($rows) => $rows->sum('total'));
 
         return [
             'datasets' => [
@@ -36,9 +42,7 @@ class MaintenanceChart extends ChartWidget
                     }),
                 ],
             ],
-            'labels' => $months->map(function ($month) use ($data) {
-                return $month;
-            }),
+            'labels' => $months,
         ];
     }
 

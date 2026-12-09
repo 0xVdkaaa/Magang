@@ -112,24 +112,31 @@ class MaintenanceResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('submission_date')
                     ->label(__('maintenance.column.submission_date'))
+                    ->date('d M Y')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('price')
                     ->label(__('maintenance.column.price'))
+                    ->money('IDR')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('md'),
                 Tables\Columns\TextColumn::make('quantity')
                     ->label(__('maintenance.column.quantity'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('md'),
                 Tables\Columns\TextColumn::make('total')
                     ->label(__('maintenance.column.total'))
+                    ->money('IDR')
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('user.name')
                     ->label(__('user.title'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('status')
                     ->label(__('maintenance.column.status'))
                     ->badge()

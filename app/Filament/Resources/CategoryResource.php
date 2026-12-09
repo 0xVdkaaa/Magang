@@ -54,7 +54,8 @@ class CategoryResource extends Resource
                 Tables\Columns\TextColumn::make('description')
                     ->label('Description')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('md'),
             ])
             ->filters([
                 //

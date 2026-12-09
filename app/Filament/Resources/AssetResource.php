@@ -41,10 +41,14 @@ class AssetResource extends Resource
     {
         return $table
             ->columns([
+                // Phones show only the essentials (Name, Price, Condition);
+                // the rest appear from md/lg/xl up, or via the column toggle.
+                // The 10-column table used to overflow even at 1920 px.
                 Tables\Columns\TextColumn::make('number')
                     ->label(__('asset.column.number'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('xl'),
                 Tables\Columns\TextColumn::make('name')
                     ->label(__('asset.column.name'))
                     ->searchable()
@@ -52,35 +56,45 @@ class AssetResource extends Resource
                 Tables\Columns\TextColumn::make('quantity')
                     ->label(__('asset.column.quantity'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('md'),
                 Tables\Columns\TextColumn::make('price')
                     ->label(__('asset.column.price'))
+                    ->money('IDR')
                     ->searchable()
                     ->sortable(),
                 Tables\Columns\TextColumn::make('brand.name')
                     ->label(__('brand.title'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('md'),
                 Tables\Columns\TextColumn::make('category.name')
                     ->label(__('category.title'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('md'),
                 Tables\Columns\TextColumn::make('room.name')
                     ->label(__('room.title'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('lg'),
                 Tables\Columns\TextColumn::make('condition')
                     ->badge()
                     ->label(__('asset.column.condition')),
                 Tables\Columns\TextColumn::make('date')
                     ->label(__('asset.column.date'))
+                    ->date('d M Y')
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\TextColumn::make('user.name')
                     ->label(__('asset.column.user'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->paginated([10, 25, 50])
+            ->defaultPaginationPageOption(10)
             ->filters([
                 SelectFilter::make('category_id')
                     ->multiple()

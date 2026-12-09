@@ -48,16 +48,18 @@ class DashboardStats extends StatsOverviewWidget
             StatsOverviewWidget\Stat::make(__('dashboard.widgets.stats.asset_value.label'), 'Rp. ' . number_format($assetValue, 0, ',', '.'))
                 ->icon('heroicon-s-currency-dollar')
                 ->color('yellow'),
-            StatsOverviewWidget\Stat::make(__('dashboard.widgets.stats.purchase_this_month.label'), 'Rp. ' . number_format($maintenanceValueThisMonth, 0, ',', '.'))
+            // NOTE: the two stats below used to show each other's values
+            // (Purchase showed the maintenance total and vice versa).
+            StatsOverviewWidget\Stat::make(__('dashboard.widgets.stats.purchase_this_month.label'), 'Rp. ' . number_format($purchaseValueThisMonth, 0, ',', '.'))
                 ->icon('heroicon-o-calendar')
-                ->description($descriptionText)
-                ->descriptionIcon($descriptionIcon)
-                ->color($descriptionColor),
-            StatsOverviewWidget\Stat::make(__('dashboard.widgets.stats.maintenance_this_month.label'), 'Rp. ' . number_format($purchaseValueThisMonth, 0, ',', '.'))
-                ->icon('heroicon-o-shopping-cart')
                 ->description($purchaseDescriptionText)
                 ->descriptionIcon($purchaseDescriptionIcon)
                 ->color($purchaseDescriptionColor),
+            StatsOverviewWidget\Stat::make(__('dashboard.widgets.stats.maintenance_this_month.label'), 'Rp. ' . number_format($maintenanceValueThisMonth, 0, ',', '.'))
+                ->icon('heroicon-o-shopping-cart')
+                ->description($descriptionText)
+                ->descriptionIcon($descriptionIcon)
+                ->color($descriptionColor),
 
         ];
     }

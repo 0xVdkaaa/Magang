@@ -12,6 +12,10 @@ class AssetByConditionChart extends ChartWidget
 
     protected static ?int $sort = 2;
 
+    // Constrain the pie height: without this the chart grows past its
+    // card and gets cut off at the bottom of the viewport.
+    protected static ?string $maxHeight = '280px';
+
     public function getHeading(): string|Htmlable|null
     {
         return __('dashboard.widgets.charts.asset_by_condition.label');

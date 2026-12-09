@@ -55,7 +55,8 @@ class BrandResource extends Resource
                 Tables\Columns\TextColumn::make('description')
                     ->label(__('brand.column.description'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('md'),
             ])
             ->filters([
                 //

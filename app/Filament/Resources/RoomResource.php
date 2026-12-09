@@ -55,7 +55,8 @@ class RoomResource extends Resource
                 Tables\Columns\TextColumn::make('description')
                     ->label(__('room.column.description'))
                     ->searchable()
-                    ->sortable(),
+                    ->sortable()
+                    ->visibleFrom('md'),
             ])
             ->filters([
                 //
